@@ -37,6 +37,12 @@ def main() -> int:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
+    # Read the file back and confirm it holds exactly the validated line:
+    # a short write or a stray newline must never reach the judge.
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != ENTRY:
+        raise SystemExit("entry.txt does not match the validated line")
     return 0
 
 
